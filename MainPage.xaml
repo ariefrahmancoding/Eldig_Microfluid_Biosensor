@@ -1,0 +1,309 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EldigMauiApp.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F3F4F6">
+
+    <!-- SATU HALAMAN PENUH TANPA SCROLLVIEW -->
+    <Grid RowDefinitions="Auto,Auto,*" Padding="10" RowSpacing="8">
+
+        <!-- ROW 0: HEADER BERSIH & KONEKSI CH340 -->
+        <Border Grid.Row="0" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12,7">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+
+                <VerticalStackLayout Grid.Column="0" Spacing="0" VerticalOptions="Center">
+                    <Label Text="ELDIG Biosensor Workstation" TextColor="#0F172A"
+                           FontSize="14.5" FontAttributes="Bold" />
+                    <Label Text="STM32F401  •  Logika Klasik &amp; Emulasi Kuantum"
+                           TextColor="#64748B" FontSize="10" />
+                </VerticalStackLayout>
+
+                <Border Grid.Column="1" x:Name="StatusBadge" BackgroundColor="#F1F5F9"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 6"
+                        Padding="10,4" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Label x:Name="LblStatus"
+                           Text="● Mode Simulasi (CH340 Belum Terhubung)"
+                           TextColor="#334155" FontSize="10.5" FontAttributes="Bold" />
+                </Border>
+
+                <HorizontalStackLayout Grid.Column="2" Spacing="6" VerticalOptions="Center">
+                    <Label Text="COM:" TextColor="#475569" FontSize="11"
+                           FontAttributes="Bold" VerticalOptions="Center" />
+                    <Picker x:Name="PortPicker" WidthRequest="155" HeightRequest="32"
+                            FontSize="11" TextColor="#0F172A" BackgroundColor="#F8FAFC"
+                            VerticalOptions="Center" />
+                    <Button Text="Refresh" HeightRequest="32" Padding="10,0" FontSize="11"
+                            CornerRadius="6" BackgroundColor="#F1F5F9" TextColor="#334155"
+                            Clicked="OnRefreshPortsClicked" />
+                    <Button x:Name="BtnConnect" Text="Hubungkan" HeightRequest="32"
+                            Padding="12,0" FontSize="11" FontAttributes="Bold"
+                            CornerRadius="6" BackgroundColor="#2563EB" TextColor="#FFFFFF"
+                            Clicked="OnToggleConnectClicked" />
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- ROW 1: PANEL TENGAH (TINGGI OTOMATIS RAPAT) -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,1.15*" ColumnSpacing="8">
+
+            <!-- KOLOM KIRI: SKENARIO + SLIDER + LCD & AKTUATOR -->
+            <Grid Grid.Column="0" RowDefinitions="1.55*,*" RowSpacing="8">
+
+                <!-- 1. Skenario & Slider Sensor -->
+                <Border Grid.Row="0" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                        StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12,8">
+                    <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                        <Label Text="SKENARIO EDA PLAYGROUND &amp; INPUT SENSOR"
+                               TextColor="#0F172A" FontSize="10.5" FontAttributes="Bold" />
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6" Margin="0,2,0,2">
+                            <Button Grid.Column="0" x:Name="BtnS1" Text="1. Kosong"
+                                    HeightRequest="28" Padding="4,0" FontSize="10.5" FontAttributes="Bold"
+                                    CornerRadius="6" BackgroundColor="#2563EB" TextColor="#FFFFFF"
+                                    Clicked="OnScenario1Clicked" />
+                            <Button Grid.Column="1" x:Name="BtnS2" Text="2. Reaksi"
+                                    HeightRequest="28" Padding="4,0" FontSize="10.5" FontAttributes="Bold"
+                                    CornerRadius="6" BackgroundColor="#F1F5F9" TextColor="#334155"
+                                    Clicked="OnScenario2Clicked" />
+                            <Button Grid.Column="2" x:Name="BtnS3" Text="3. Positif"
+                                    HeightRequest="28" Padding="4,0" FontSize="10.5" FontAttributes="Bold"
+                                    CornerRadius="6" BackgroundColor="#F1F5F9" TextColor="#334155"
+                                    Clicked="OnScenario3Clicked" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="115,*,48" HeightRequest="26" VerticalOptions="Center">
+                            <Label Grid.Column="0" Text="Water Level (PA0)" TextColor="#334155"
+                                   FontSize="10.5" VerticalOptions="Center" />
+                            <Slider Grid.Column="1" x:Name="SliderW" Minimum="0" Maximum="4095"
+                                    Value="200" MinimumTrackColor="#2563EB" MaximumTrackColor="#E2E8F0"
+                                    ThumbColor="#2563EB" ValueChanged="OnSensorSliderChanged" />
+                            <Label Grid.Column="2" x:Name="LblWVal" Text="200" TextColor="#2563EB"
+                                   FontSize="10.5" FontFamily="Consolas" FontAttributes="Bold"
+                                   HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="115,*,48" HeightRequest="26" VerticalOptions="Center">
+                            <Label Grid.Column="0" Text="LDR + RC (PA1)" TextColor="#334155"
+                                   FontSize="10.5" VerticalOptions="Center" />
+                            <Slider Grid.Column="1" x:Name="SliderL" Minimum="0" Maximum="4095"
+                                    Value="1200" MinimumTrackColor="#475569" MaximumTrackColor="#E2E8F0"
+                                    ThumbColor="#475569" ValueChanged="OnSensorSliderChanged" />
+                            <Label Grid.Column="2" x:Name="LblLVal" Text="1200" TextColor="#334155"
+                                   FontSize="10.5" FontFamily="Consolas" FontAttributes="Bold"
+                                   HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="115,*,48" HeightRequest="26" VerticalOptions="Center">
+                            <Label Grid.Column="0" Text="Suhu DS18B20 (PB0)" TextColor="#334155"
+                                   FontSize="10.5" VerticalOptions="Center" />
+                            <Slider Grid.Column="1" x:Name="SliderT" Minimum="15" Maximum="50"
+                                    Value="27" MinimumTrackColor="#DC2626" MaximumTrackColor="#E2E8F0"
+                                    ThumbColor="#DC2626" ValueChanged="OnSensorSliderChanged" />
+                            <Label Grid.Column="2" x:Name="LblTVal" Text="27 C" TextColor="#DC2626"
+                                   FontSize="10.5" FontFamily="Consolas" FontAttributes="Bold"
+                                   HorizontalTextAlignment="End" VerticalOptions="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 2. Replika LCD 16x2 & Status 3 Aktuator (Sejajar Horizontal) -->
+                <Border Grid.Row="1" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                        StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12,8">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="6">
+                        <Grid Grid.Row="0" ColumnDefinitions="0.9*,1.25*" ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="REPLIKA LCD 16x2"
+                                   TextColor="#64748B" FontSize="10" FontAttributes="Bold" />
+                            <Label Grid.Column="1" Text="STATUS 3 AKTUATOR FISIK"
+                                   TextColor="#64748B" FontSize="10" FontAttributes="Bold" />
+                        </Grid>
+
+                        <Grid Grid.Row="1" ColumnDefinitions="0.9*,1.25*" ColumnSpacing="10" VerticalOptions="Center">
+                            <!-- LCD Minimalis -->
+                            <Border Grid.Column="0" BackgroundColor="#ECFDF5" Stroke="#A7F3D0"
+                                    StrokeThickness="1" StrokeShape="RoundRectangle 8"
+                                    Padding="8,6" VerticalOptions="Fill">
+                                <VerticalStackLayout Spacing="1" VerticalOptions="Center" HorizontalOptions="Center">
+                                    <Label x:Name="LblLcd1" Text="S:10100000 T:27C"
+                                           TextColor="#065F46" FontSize="13.5" FontFamily="Consolas"
+                                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                    <Label x:Name="LblLcd2" Text="P:1 V:0 B:0 L:0 "
+                                           TextColor="#065F46" FontSize="13.5" FontFamily="Consolas"
+                                           FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <!-- 3 Kotak Aktuator -->
+                            <Grid Grid.Column="1" ColumnDefinitions="*,*,*" ColumnSpacing="6" VerticalOptions="Fill">
+                                <Border Grid.Column="0" x:Name="BoxPump" BackgroundColor="#2563EB"
+                                        Stroke="#2563EB" StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8" Padding="4,6">
+                                    <Label x:Name="LblPump" Text="POMPA&#10;ON"
+                                           TextColor="#FFFFFF" FontAttributes="Bold" FontSize="10.5"
+                                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="1" x:Name="BoxServo" BackgroundColor="#F8FAFC"
+                                        Stroke="#CBD5E1" StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8" Padding="4,6">
+                                    <Label x:Name="LblServo" Text="SERVO&#10;DIAM"
+                                           TextColor="#64748B" FontAttributes="Bold" FontSize="10.5"
+                                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                </Border>
+                                <Border Grid.Column="2" x:Name="BoxBuzzer" BackgroundColor="#F8FAFC"
+                                        Stroke="#CBD5E1" StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 8" Padding="4,6">
+                                    <Label x:Name="LblBuzzer" Text="BUZZER&#10;OFF"
+                                           TextColor="#64748B" FontAttributes="Bold" FontSize="10.5"
+                                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- KOLOM KANAN: ELDIG KLASIK & ELDIG KUANTUM -->
+            <Grid Grid.Column="1" RowDefinitions="1.3*,*" RowSpacing="8">
+
+                <!-- 3. ELDIG Klasik -->
+                <Border Grid.Row="0" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                        StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12,8">
+                    <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                        <Label Text="1. ELDIG KLASIK (BINER, K-MAP &amp; VERILOG SOP)"
+                               TextColor="#0F172A" FontSize="10.5" FontAttributes="Bold" />
+                        <Label x:Name="LblClassicVector"
+                               Text="Input: W_ok=0 (W&gt;600) | L_dark=0 (L&gt;3600) | T_high=0 (T&gt;=31C)"
+                               TextColor="#334155" FontSize="10" FontFamily="Consolas" />
+                        <Label Text="Pompa = ~W_ok  •  Servo = L_dark  •  Buzzer = (~W_ok &amp; T_high) | (L_dark &amp; T_high)"
+                               TextColor="#64748B" FontSize="9.5" FontFamily="Consolas" />
+
+                        <Grid RowDefinitions="18,22,22,22"
+                              ColumnDefinitions="1.35*,1.05*,0.95*,0.65*,*"
+                              RowSpacing="2" ColumnSpacing="4" Margin="0,3,0,0">
+                            <Label Grid.Row="0" Grid.Column="0" Text="Skenario" TextColor="#64748B" FontSize="9.5" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="0" Grid.Column="1" Text="S[8:1]" TextColor="#64748B" FontSize="9.5" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="0" Grid.Column="2" Text="A_out[5:1]" TextColor="#64748B" FontSize="9.5" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="0" Grid.Column="3" Text="Aktif" TextColor="#64748B" FontSize="9.5" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="0" Grid.Column="4" Text="Status" TextColor="#64748B" FontSize="9.5" FontAttributes="Bold" VerticalTextAlignment="Center" />
+
+                            <Border Grid.Row="1" Grid.ColumnSpan="5" x:Name="RowS1" BackgroundColor="#EFF6FF" StrokeThickness="0" StrokeShape="RoundRectangle 5" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="1. Chamber Kosong" TextColor="#0F172A" FontSize="10" Padding="6,0" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="1" Grid.Column="1" Text="10100000" TextColor="#1E40AF" FontSize="10" FontFamily="Consolas" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="1" Grid.Column="2" Text="00001" TextColor="#1E40AF" FontSize="10" FontFamily="Consolas" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="1" Grid.Column="3" Text="A1=1" TextColor="#2563EB" FontSize="10" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="1" Grid.Column="4" Text="Pompa ON" TextColor="#0F172A" FontSize="10" VerticalTextAlignment="Center" />
+
+                            <Border Grid.Row="2" Grid.ColumnSpan="5" x:Name="RowS2" BackgroundColor="#F8FAFC" StrokeThickness="0" StrokeShape="RoundRectangle 5" />
+                            <Label Grid.Row="2" Grid.Column="0" Text="2. Reaksi/Inkubasi" TextColor="#0F172A" FontSize="10" Padding="6,0" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="2" Grid.Column="1" Text="11101111" TextColor="#1E40AF" FontSize="10" FontFamily="Consolas" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="2" Grid.Column="2" Text="00110" TextColor="#1E40AF" FontSize="10" FontFamily="Consolas" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="2" Grid.Column="3" Text="A2=1" TextColor="#334155" FontSize="10" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="2" Grid.Column="4" Text="Servo ON" TextColor="#0F172A" FontSize="10" VerticalTextAlignment="Center" />
+
+                            <Border Grid.Row="3" Grid.ColumnSpan="5" x:Name="RowS3" BackgroundColor="#F8FAFC" StrokeThickness="0" StrokeShape="RoundRectangle 5" />
+                            <Label Grid.Row="3" Grid.Column="0" Text="3. Hasil Positif" TextColor="#0F172A" FontSize="10" Padding="6,0" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="3" Grid.Column="1" Text="11111111" TextColor="#1E40AF" FontSize="10" FontFamily="Consolas" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="3" Grid.Column="2" Text="10110" TextColor="#1E40AF" FontSize="10" FontFamily="Consolas" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="3" Grid.Column="3" Text="A5=1" TextColor="#DC2626" FontSize="10" FontAttributes="Bold" VerticalTextAlignment="Center" />
+                            <Label Grid.Row="3" Grid.Column="4" Text="Buzzer ON" TextColor="#0F172A" FontSize="10" VerticalTextAlignment="Center" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- 4. ELDIG Kuantum -->
+                <Border Grid.Row="1" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                        StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12,8">
+                    <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="2. ELDIG KUANTUM (SUPERPOSISI &amp; TOFFOLI 3×3)"
+                                   TextColor="#0F172A" FontSize="10.5" FontAttributes="Bold" VerticalOptions="Center" />
+                            <Label Grid.Column="1" x:Name="LblNorm" Text="|α|²+|β|² = 1.000"
+                                   TextColor="#64748B" FontSize="9.5" FontFamily="Consolas" VerticalOptions="Center" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                            <Label Grid.Column="0" x:Name="LblQuantumState"
+                                   Text="|ψ⟩ = 1.000|0⟩ + 0.000|1⟩"
+                                   TextColor="#1E293B" FontSize="13" FontFamily="Consolas"
+                                   FontAttributes="Bold" VerticalOptions="Center" />
+                            <Label Grid.Column="1" x:Name="LblCollapse" Text="Belum diukur"
+                                   TextColor="#64748B" FontSize="10" FontAttributes="Bold"
+                                   VerticalOptions="Center" />
+                            <Button Grid.Column="2" Text="Ukur Qubit" HeightRequest="26" Padding="10,0"
+                                    FontSize="10" FontAttributes="Bold" CornerRadius="6"
+                                    BackgroundColor="#2563EB" TextColor="#FFFFFF"
+                                    Clicked="OnMeasureQuantumClicked" />
+                        </Grid>
+
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" VerticalOptions="Center">
+                            <Label Grid.Column="0" x:Name="LblP0" Text="P(|0⟩) 100.0%"
+                                   TextColor="#2563EB" FontSize="10" FontAttributes="Bold" VerticalOptions="Center" />
+                            <GraphicsView Grid.Column="1" x:Name="QuantumBarView" HeightRequest="14" />
+                            <Label Grid.Column="2" x:Name="LblP1" Text="0.0% P(|1⟩)"
+                                   TextColor="#DC2626" FontSize="10" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+
+                        <BoxView HeightRequest="1" Color="#E5E7EB" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <Label Grid.Column="0" x:Name="LblToffoliIn" Text="In: (0,0,0) → Out: (0,0,0)"
+                                   TextColor="#334155" FontSize="9.8" FontFamily="Consolas" />
+                            <Label Grid.Column="1" x:Name="LblToffoliInv" Text="Inverse: (0,0,0) ✓ Reversibel"
+                                   TextColor="#15803D" FontSize="9.8" FontFamily="Consolas" HorizontalTextAlignment="End" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- ROW 2: GRAFIK REAL-TIME (MENGISI SISA TINGGI LAYAR) -->
+        <Grid Grid.Row="2" ColumnDefinitions="1.25*,*" ColumnSpacing="8">
+
+            <!-- GRAFIK KIRI: WAVEFORM SENSOR -->
+            <Border Grid.Column="0" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                    StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12,8">
+                <Grid RowDefinitions="Auto,*" RowSpacing="5">
+                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" VerticalOptions="Center">
+                        <VerticalStackLayout Grid.Column="0" Spacing="0">
+                            <Label Text="GRAFIK PENGOLAHAN SINYAL SENSOR (RAW vs FILTER RC/LPF)"
+                                   TextColor="#0F172A" FontSize="10.5" FontAttributes="Bold" />
+                            <Label Text="Garis transparan = Raw ADC  •  Garis tegas = Terfilter (fs ≈ 6.7 Hz)"
+                                   TextColor="#64748B" FontSize="9.5" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" x:Name="BtnPause" Text="Pause"
+                                HeightRequest="26" Padding="10,0" FontSize="10" CornerRadius="6"
+                                BackgroundColor="#F1F5F9" TextColor="#334155"
+                                Clicked="OnTogglePauseClicked" />
+                        <Button Grid.Column="2" Text="Reset" HeightRequest="26" Padding="10,0"
+                                FontSize="10" CornerRadius="6" BackgroundColor="#F1F5F9"
+                                TextColor="#64748B" Clicked="OnClearGraphClicked" />
+                    </Grid>
+
+                    <Border Grid.Row="1" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                            StrokeThickness="1" StrokeShape="RoundRectangle 6" Padding="2">
+                        <GraphicsView x:Name="SensorGraphView" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- GRAFIK KANAN: TIMING DIAGRAM AKTUATOR -->
+            <Border Grid.Column="1" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                    StrokeThickness="1" StrokeShape="RoundRectangle 10" Padding="12,8">
+                <Grid RowDefinitions="Auto,*" RowSpacing="5">
+                    <VerticalStackLayout Grid.Row="0" Spacing="0">
+                        <Label Text="TIMING DIAGRAM AKTUATOR (LOGIC 0 / 1)"
+                               TextColor="#0F172A" FontSize="10.5" FontAttributes="Bold" />
+                        <Label Text="Transisi digital HIGH (1) / LOW (0) seperti EPWave Verilog"
+                               TextColor="#64748B" FontSize="9.5" />
+                    </VerticalStackLayout>
+
+                    <Border Grid.Row="1" BackgroundColor="#FFFFFF" Stroke="#E5E7EB"
+                            StrokeThickness="1" StrokeShape="RoundRectangle 6" Padding="2">
+                        <GraphicsView x:Name="ActuatorGraphView" HorizontalOptions="Fill" VerticalOptions="Fill" />
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>
