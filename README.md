@@ -2,11 +2,11 @@
 Segala kebutahan untuk tugas Elektronika Digital
 Microfluidic Molecular Biosensor Control System (STM32F401RCT6 · FSM · Quantum Parity)
 
-Perancangan dan implementasi sistem kendali biosensor molekuler mikrofluida *point-of-care* untuk deteksi infeksi berbasis:
+Perancangan dan implementasi sistem kendali biosensor molekuler mikrofluida point-of-care untuk deteksi infeksi berbasis:
 1. Logika Kombinasional Formal (ekuivalensi Karnaugh Map = Quine-McCluskey, 8 baris tabel kebenaran)
-2. Finite State Machine (FSM) Moore 4-State (register 2-bit: RS, D, JK, dan T Flip-Flop, *anti-glitch* & *fail-safe* pada tick 100 ms)
+2. Finite State Machine (FSM) Moore 4-State (register 2-bit: RS, D, JK, dan T Flip-Flop, anti-glitch & fail-safe pada tick 100 ms)
 3. Verifikasi Logika Reversibel / Kuantum (Pauli-X, CNOT, Toffoli, Hadamard, Bell State $\vert{}\Phi^+\rangle$, dan paritas 4-qubit)
-4. Implementasi & Integrasi pada STM32F401RCT6 (ARM Cortex-M4F, maks. 84 MHz)**, simulasi Verilog HDL, serta antarmuka lintas platform .NET MAUI (tahap integrasi SPS & ELDIG).
+4. Implementasi & Integrasi pada STM32F401RCT6 (ARM Cortex-M4F, maks. 84 MHz), simulasi Verilog HDL, serta antarmuka lintas platform .NET MAUI (tahap integrasi SPS & ELDIG).
 
 Informasi Proyek & Penulis
 
