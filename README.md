@@ -15,7 +15,7 @@ Informasi Proyek & Penulis
 - Dosen Pengampu: Ir. Dwi Oktavianto Wahyu Nugroho, S.T., M.T.
 - Mata Kuliah: Elektronika Digital (VI1312) — Kelas A & Sistem Pengolahan Sinyal (2026)
 - Skematik Interaktif (Cirkit Designer): https://app.cirkitdesigner.com/project/7092e032-3a05-40d5-91ff-28e2706c4c06
-- Tautan Berkas HKI / Lampiran: https://its.id/m/SPSMicrofluidicBiosensor
+- Tautan Berkas HKI / Lampiran: https://drive.google.com/drive/folders/1yXJ6sVyfmLPZplqxlENEYQIJ_hF-LrLp?usp=sharing
 
 Struktur Repositori
 
