@@ -1,0 +1,22 @@
+Input:
+- Suhu (DS18B20)     : 0 = Normal, 1 = Panas
+- Level Air           	: 0 = Rendah, 1 = Tinggi
+- Cahaya (LDR)        : 0 = Gelap, 1 = Terang
+
+Output:
+- Relay (Pompa)       : 0 = Mati, 1 = Nyala
+- Servo               	: 0 = Tutup, 1 = Buka
+- Buzzer              	: 0 = Mati, 1 = Nyala
+
+Truth Table:
+Suhu | Air | Cahaya | Relay | Servo | Buzzer
+0    | 0   | 0      | 0     | 0     | 0
+0    | 0   | 1      | 0     | 0     | 0
+0    | 1   | 0      | 1     | 0     | 0
+0    | 1   | 1      | 1     | 1     | 0
+1    | 0   | 0      | 0     | 1     | 1
+1    | 0   | 1      | 0     | 1     | 1
+1    | 1   | 0      | 1     | 1     | 1
+1    | 1   | 1      | 1     | 1     | 1
+
+
